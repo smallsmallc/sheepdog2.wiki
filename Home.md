@@ -6,13 +6,13 @@
 A cluster of 200 nodes, each node contain 20TB disks. Average block device size is 128GB. Total 10666 block devices, 65,536,000 chunks.
 
 # General Ideas
-## A master group.
+## A master group
 1. A master group consists of 3 or 5 nodes, master-slave mode. The master of them provides service. 
-2. Storing following data:  
+2. Store following data:  
 File management data in local disks.  
 Super-meta data(meta of meta) in local disks like zookeeper(about 21MB for 200 nodes).  
 Temporary chunk management data in memory(several GBs for 200 nodes)  
-3. Providing following service:  
+3. Provide following service:  
 File tree service.  
 File super-meta data management service.  
 File lock service with heartbeat from clients.  
