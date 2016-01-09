@@ -19,4 +19,4 @@ File lock service with heartbeat from clients.
 Chunk management service.  
 
 This master group is a single failure point. It's fine because it will keep very light.  
-If masters are gone, the whole system can still provide normal service for a quite a long time, long enough for masters restored. 
+If masters are gone, the whole system can still provide normal service for quite a long time, long enough for masters restored. 
