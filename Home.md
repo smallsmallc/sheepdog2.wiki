@@ -1,5 +1,12 @@
 # Purpose
 Build a fully usable distributed block storage for VMs, like aws EBS, using the experience from real Public and Private Cloud System.
+Only for 200 nodes level of cluster currently, because it's more reasonable to maintain multiple small clusters in real cloud system.
 
 # General Ideas
-1. 
+## A group of masters providing service of super-meta data.
+A master consists of 3 or 5 nodes storing following data:
+1. Super-meta data(meta of meta) in local disks like zookeeper(about 100MB for 1000 nodes).
+2. 42GB for 200 nodes
+
+This master group is a single failure point. It's fine because it will keep very light and the super-meta data stored won't be large than 1GB
+if the masters are gone, the whole system can still provide normal service for a quite a long time. 
