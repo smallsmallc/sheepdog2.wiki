@@ -18,6 +18,5 @@ File super-meta data management service.
 File lock service with heartbeat from clients.  
 Chunk management service.  
 
-
-This master group is a single failure point. It's fine because it will keep very light and the super-meta data stored won't be large than 1GB
-if the masters are gone, the whole system can still provide normal service for a quite a long time. 
+This master group is a single failure point. It's fine because it will keep very light.  
+If masters are gone, the whole system can still provide normal service for a quite a long time, long enough for masters restored. 
