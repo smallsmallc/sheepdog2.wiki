@@ -3,7 +3,7 @@
 * Only for 200 nodes level of cluster currently, because it's more reasonable to maintain multiple small clusters in real cloud system. Like 25 clusters, each cluster contains 200 nodes, totally 25 * 200 = 5000 nodes.
 
 # Example
-A cluster of 200 nodes, each node contain 20TB disks. Average block device size is 128GB. Total 10666 block devices, 65,536,000 chunks.
+A cluster of 200 nodes, each node contains 20TB disks. Average block device size is 128GB. Total 10666 block devices, 65,536,000 chunks.
 
 # General Ideas
 ## A master group
