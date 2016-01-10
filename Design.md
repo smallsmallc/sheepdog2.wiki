@@ -1,6 +1,6 @@
 # Purpose
-* Build a fully usable distributed block storage for VMs, like aws EBS, using the experience from real Public and Private Cloud Storage System.
-* High performance, usability, availability and safety. No critical single failure, 3 copy store.
+* Start from sheepdog and make massively changes to build a fully usable distributed block storage for VMs, like aws EBS, using the experience from real Public and Private Cloud Storage System.
+* High performance, usability, availability and safety. No critical single failure, 3 copy storage.
 * It's able to support a cluster containing thousands of nodes theoretically. But it's focused on 200 nodes level of cluster currently, because it's more reasonable to maintain multiple small clusters in real cloud system. Like 25 clusters, each cluster contains 200 nodes, totally 25 * 200 = 5000 nodes.
 
 # Example
@@ -17,7 +17,8 @@ Total 10666 block devices, 2MB chunk, 2,097,152,000 chunks.
 5. Linux aio;
 6. Coroutine thread pool;
 7. CGroup;
-8. Docker;  
+8. Docker; 
+9. Lazy delete; 
 
 ## A lightweight master group
 1. A master group consists of 3 or 5 nodes, master-slave mode. The master of them provides service. 
