@@ -1,6 +1,6 @@
 # Purpose
 * Build a fully usable distributed block storage for VMs, like aws EBS, using the experience from real Public and Private Cloud Storage System.
-* High usability, availability and safety. No critical single failure, 3 copy store.
+* High performance, usability, availability and safety. No critical single failure, 3 copy store.
 * It's able to support a cluster containing thousands of nodes theoretically. But it's focused on 200 nodes level of cluster currently, because it's more reasonable to maintain multiple small clusters in real cloud system. Like 25 clusters, each cluster contains 200 nodes, totally 25 * 200 = 5000 nodes.
 
 # Example
@@ -18,7 +18,8 @@ Lightweight Chunk management service.
 Resource management service.  
 File tree service.  
 File super-meta data management service.  
-File session service with 1 min heartbeat from clients.  (This is only single failure point, will fix later)
+File session service with 1 min heartbeat from clients.  (This is only single failure point that matters, will fix later)
 
 **Notes**:This master group is a single failure point. It's fine because it keeps very lightweight and has very high usability.   
 If masters are gone, the whole system can still provide most service for quite a long time, long enough for masters restored. 
+Currently File session service is a single failure point, will fix later.
