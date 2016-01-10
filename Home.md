@@ -4,7 +4,9 @@
 * It's able to support a cluster containing thousands of nodes theoretically. But it's focused on 200 nodes level of cluster currently, because it's more reasonable to maintain multiple small clusters in real cloud system. Like 25 clusters, each cluster contains 200 nodes, totally 25 * 200 = 5000 nodes.
 
 # Example
-A cluster of 200 nodes, each node contains 20TB disks. Average block device size is 128GB. Total 10666 block devices, 2MB chunk, 2,097,152,000 chunks.
+A cluster of 200 nodes, each node contains 20TB disks.  
+Average block device size is 128GB.  
+Total 10666 block devices, 2MB chunk, 2,097,152,000 chunks.
 
 # General Ideas
 ## A master group
@@ -13,7 +15,7 @@ A cluster of 200 nodes, each node contains 20TB disks. Average block device size
 File management data in local disks.  
 Super-meta data(meta of meta) in local disks like zookeeper(about 21MB for 200 nodes).  
 Temporary chunk management data in memory(several GBs for 200 nodes)  
-3. Provide following service: 
+3. Provide following service:   
 Lightweight Chunk management service.   
 Resource management service.  
 File tree service.  
