@@ -9,15 +9,16 @@ Average block device size is 128GB.
 Total 10666 block devices, 2MB chunk, 2,097,152,000 chunks.
 
 # General Ideas
-## Globals Techs
+## Global Techs
 1. Like GFS, master-client-chunkserver
 2. 2MB chunk to increase small data range concurrent.
-2. RPC with Google Protocol Buff;
-3. Network with libev;
-4. Linux aio;
-5. Coroutine thread pool;
-6. CGroup;
-7. Docker;
+3. RPC with Google Protocol Buff;
+4. Network with libev;
+5. Linux aio;
+6. Coroutine thread pool;
+7. CGroup;
+8. Docker;  
+
 ## A lightweight master group
 1. A master group consists of 3 or 5 nodes, master-slave mode. The master of them provides service. 
 2. Store following data:  
