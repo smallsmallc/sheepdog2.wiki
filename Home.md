@@ -20,6 +20,5 @@ File tree service.
 File super-meta data management service.  
 File session service with 1 min heartbeat from clients.  (This is only single failure point that matters, will fix later)
 
-**Notes**:This master group is a single failure point. It's fine because it keeps very lightweight and has very high usability.   
-If masters are gone, the whole system can still provide most service for quite a long time, long enough for masters restored. 
-Currently File session service is a single failure point, will fix later.
+**Notes**:This master group is a single failure point. It's fine because it keeps very lightweight and has very high usability. If masters are gone, the whole system can still provide most service for quite a long time, long enough for masters restored.   
+**Currently File session service is a single failure point, will fix later.**
