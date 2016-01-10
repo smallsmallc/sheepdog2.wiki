@@ -1,7 +1,7 @@
 # Purpose
-* Start from sheepdog and make massively changes to build a fully usable distributed block storage for VMs, like aws EBS, using the experience from real Public and Private Cloud Storage System.
-* High performance, usability, availability and safety. No critical single failure, 3 copy storage.
-* It's able to support a cluster containing thousands of nodes theoretically. But it's focused on 200 nodes level of cluster currently, because it's more reasonable to maintain multiple small clusters in real cloud system. Like 25 clusters, each cluster contains 200 nodes, totally 25 * 200 = 5000 nodes.
+1. Start from sheepdog and make massively changes to build a fully usable distributed block storage for VMs, like aws EBS, using the experience from real Public and Private Cloud Storage System.
+2. High performance, usability, availability and safety. No critical single failure, 3 copy storage.
+3. It's able to support a cluster containing thousands of nodes theoretically. But it's focused on 200 nodes level of cluster currently, because it's more reasonable to maintain multiple small clusters in real cloud system. Like 25 clusters, each cluster contains 200 nodes, totally 25 * 200 = 5000 nodes.
 
 # Example
 A cluster of 200 nodes, each node contains 20TB disks.  
@@ -21,7 +21,7 @@ Total 10666 block devices, 2MB chunk, 2,097,152,000 chunks.
 9. Lazy delete; 
 
 ## A lightweight master group
-1. A master group consists of 3 or 5 nodes, master-slave mode. The master of them provides service. 
+1. A master group consists of 3 or 5 nodes, Paxos protocol, master-slave mode. The master of them provides service. 
 2. Store following data:  
 File management data in local disks.  
 Super-meta data(meta of meta) in local disks like zookeeper(about 21MB for 200 nodes).  
@@ -44,4 +44,9 @@ File session service with 1 min heartbeat from clients.  (This is only single fa
 ## Chunkserver
 1. Local chunk management service.
 2. Local resource management service.
-3. Data replication module.
+3. Data replication module.  
+
+# Mechanism
+## Version control
+1. Each chunk has 3 copies, and each copy has a version number.
+2. Data consistency relies on version.
