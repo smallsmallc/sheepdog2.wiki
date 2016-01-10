@@ -9,12 +9,12 @@ Average block device size is 128GB.
 Total 10666 block devices, 2MB chunk, 2,097,152,000 chunks.
 
 # General Ideas
-## A master group
+## A lightweight master group
 1. A master group consists of 3 or 5 nodes, master-slave mode. The master of them provides service. 
 2. Store following data:  
 File management data in local disks.  
 Super-meta data(meta of meta) in local disks like zookeeper(about 21MB for 200 nodes).  
-Temporary chunk management data in memory(several GBs for 200 nodes)  
+Temporary chunk management data in memory(several GBs for 200 nodes).  
 3. Provide following service:   
 Lightweight Chunk management service.   
 Resource management service.  
@@ -24,3 +24,13 @@ File session service with 1 min heartbeat from clients.  (This is only single fa
 
 **Notes**:This master group is a single failure point. It's fine because it keeps very lightweight and has very high usability. If masters are gone, the whole system can still provide most service for quite a long time, long enough for masters restored.   
 **Currently File session service is a single failure point, will fix later.**
+
+## Heavy client
+1. Create a file session from master and maintain it through heartbeat to master.
+2. Load file-meta from chunkserver according to super-meta from master.
+3. Manage file-meta by self.
+
+## Chunkserver
+1. Local chunk management service.
+2. Local resource management service.
+3. Data replication module.
