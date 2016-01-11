@@ -17,7 +17,8 @@ Total 10666 block devices, 2MB chunk, 2,097,152,000 chunks.
 5. File lock dependents on meta data;
 6. Lazy delete; 
 7. Lazy data recover;  
-8. Hide many kinds of system burst(network, cpu, disk);  
+8. Hide many kinds of system burst(network, cpu, disk);   
+
 ## A lightweight master group
 1. A master group consists of 3 or 5 nodes, Paxos protocol, master-slave mode(1 primary, 2 secondaries). The primary master provides service. 
 2. Store following data:  
@@ -50,8 +51,10 @@ File super-meta data(meta location info) management service.
 ## File lock service relies on file meta data
 1. Each file has a meta data, and it's stored in normal chunks with 3 copies in chunkserver.
 2. To avoid Split Brain Problem, a file session/lock data stores in file meta data.
-3. 1 min heartbeat from client to 3 copies of file session to keep session alive.
-4. Once any change happens in 3-copy session not triggered by current client, the primary master will be included to ensure only 1 client owns the file lock.
+3. Two file open modes: read-only and read-write. Only one read-write client at one time for single file.
+4. To open the file, send request to master firstly. A file session will created by master for this client.
+5. The file session is maintained by client through 1 min heartbeat from client to 3 copies of file session to keep session alive.
+6. Once any change happens in 3-copy session not triggered by current client, the primary master will be included to ensure only 1 client owns the file lock.
 
 # Global Techs
 1. RPC with Google Protocol Buff;
