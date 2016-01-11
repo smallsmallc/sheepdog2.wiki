@@ -9,17 +9,6 @@ Average block device size is 128GB.
 Total 10666 block devices, 2MB chunk, 2,097,152,000 chunks.
 
 # General Ideas
-## Global Techs
-1. Like GFS, master-client-chunkserver
-2. 2MB chunk to increase small data range concurrent.
-3. RPC with Google Protocol Buff;
-4. Network with libev;
-5. Linux aio;
-6. Coroutine thread pool;
-7. CGroup;
-8. Docker; 
-9. Lazy delete; 
-
 ## A lightweight master group
 1. A master group consists of 3 or 5 nodes, Paxos protocol, master-slave mode. The master of them provides service. 
 2. Store following data:  
@@ -50,3 +39,17 @@ File session service with 1 min heartbeat from clients.  (This is only single fa
 ## Version control
 1. Each chunk has 3 copies, and each copy has a version number.
 2. Data consistency relies on version.
+
+# Global Techs
+1. Like GFS, master-client-chunkserver;
+2. 2MB chunk to increase small data range concurrent;
+3. Lightweight master, 2 level meta-data, most meta-data stores in data nodes;
+4. Independent meta data for each file;
+5. File lock dependents on meta data;
+6. Lazy delete; 
+7. RPC with Google Protocol Buff;
+8. Network with libev;
+9. Linux aio;
+10. Coroutine thread pool;
+11. CGroup;
+12. Docker; 
