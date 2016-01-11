@@ -15,8 +15,8 @@ Total 10666 block devices, 2MB chunk, 2,097,152,000 chunks.
 3. Lightweight master, 2 level meta-data, most meta-data stores in data nodes;
 4. Independent meta data for each file and stored in data nodes;
 5. File lock dependents on meta data;
-6. Lazy delete; 
-7. Lazy data recover;  
+6. Event driven(hardware failure, etc.);
+7. Lazy action(data recovery, data deletion, etc.);  
 8. Hide many kinds of system burst(network, cpu, disk);   
 
 ## A lightweight master group
@@ -31,7 +31,7 @@ Resource management service(Chunkserver, disk, etc.).
 File tree service.  
 File super-meta data(meta location info) management service.  
 
-**Notes**:This master group is a single failure point. It's fine because it keeps very lightweight and has very high usability. If masters are gone, the whole system can still provide most service for quite a long time, long enough for masters restored. The client won't access master at most of the time.
+**Notes**:This master group is a single failure point. It's fine because it keeps very lightweight and has very high usability. If masters are gone, the whole system can still provide most service for quite a long time, long enough for masters restored. The client and chunkserver won't access master at most of the time.
 
 ## Heavy client
 1. Create a file session from master and maintain it through heartbeat to master.
