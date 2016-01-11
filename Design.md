@@ -20,7 +20,7 @@ Total 10666 block devices, 2MB chunk, 2,097,152,000 chunks.
 8. Hide many kinds of system burst(network, cpu, disk);   
 
 ## A lightweight master group
-1. A master group consists of 3 or 5 nodes, Paxos protocol, master-slave mode(1 primary, 2 secondaries). The primary master provides service. 
+1. A master group consists of 3 or 5 nodes, Paxos protocol, like zookeeper, master-slave mode(1 primary, 2 secondaries). The primary master provides service. 
 2. Store following data:  
 File management data in local disks.  
 Super-meta data(meta of meta) in local disks like zookeeper(about 21MB for 200 nodes).  
@@ -31,7 +31,7 @@ Resource management service(Chunkserver, disk, etc.).
 File tree service.  
 File super-meta data(meta location info) management service.  
 
-**Notes**:This master group is a single failure point. It's fine because it keeps very lightweight and has very high usability. If masters are gone, the whole system can still provide most service for quite a long time, long enough for masters restored. The client and chunkserver won't access master at most of the time.
+**Notes**:This master group is a "single failure point". It's fine because it keeps very lightweight and has very high usability. If masters are gone, the whole system can still provide most service for quite a long time, long enough for masters restored. The client and chunkserver won't access master at most of the time.
 
 ## Heavy client
 1. Create a file session from master and maintain it through heartbeat to master.
@@ -52,9 +52,9 @@ File super-meta data(meta location info) management service.
 1. Each file has a meta data, and it's stored in normal chunks with 3 copies in chunkserver.
 2. To avoid Split Brain Problem, a file session/lock data stores in file meta data.
 3. Two file open modes: read-only and read-write. Only one read-write client at one time for single file.
-4. To open the file, send request to master firstly. A file session will created by master for this client.
+4. To open the file, send request to master firstly. A file session will be created by master for this client.
 5. The file session is maintained by client through 1 min heartbeat from client to 3 copies of file session to keep session alive.
-6. Once any change happens in 3-copy session not triggered by current client, the primary master will be included to ensure only 1 client owns the file lock.
+6. Once any change happens in 3-copy session not triggered by current client, the master will be included to ensure only 1 client owns the write-only file lock.
 
 # Global Techs
 1. RPC with Google Protocol Buff;
@@ -63,3 +63,4 @@ File super-meta data(meta location info) management service.
 4. Coroutine thread pool;
 5. CGroup;
 6. Docker; 
+7. Tcmalloc for memory;
