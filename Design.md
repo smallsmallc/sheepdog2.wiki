@@ -11,6 +11,7 @@ Total 10666 block devices, 2MB chunk, 2,097,152,000 chunks.
 # General Ideas
 ## Highlights
 1. Like GFS, master-client-chunkserver;
+2. High performance with high robustness, no single failure point;
 2. 2MB chunk to increase small data range concurrent;
 3. Lightweight master, 2 level meta-data, most meta-data stores in data nodes;
 4. Independent meta data for each file and stored in data nodes;
@@ -31,7 +32,7 @@ Resource management service(Chunkserver, disk, etc.).
 File tree service.  
 File super-meta data(meta location info) management service.  
 
-**Notes**:This master group is a "single failure point". It's fine because it keeps very lightweight and has very high usability. If masters are gone, the whole system can still provide most service for quite a long time, long enough for masters restored. The client and chunkserver won't access master at most of the time.
+**Notes**:This master group looks like a "single failure point". It's fine because it keeps very lightweight and has very high usability. If masters are gone, the whole system can still provide most service for quite a long time, long enough for masters restored. The client and chunkserver won't access master at most of the time.
 
 ## Heavy client
 1. Create a file session from master and maintain it through heartbeat to master.
