@@ -35,7 +35,7 @@ File super-meta data(meta location info) management service.
 **Notes**:This master group looks like a "single failure point". It's fine because it keeps very lightweight and has very high usability. If masters are gone, the whole system can still provide most service for quite a long time, long enough for masters restored. The client and chunkserver won't access master at most of the time.
 
 ## Heavy client
-1. Create a file session from master and maintain it through heartbeat to master.
+1. Create a file session from master and maintain it through heartbeat to session.
 2. Load file-meta from chunkserver according to super-meta from master.
 3. Manage file-meta by self.
 
