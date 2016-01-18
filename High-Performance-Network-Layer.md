@@ -5,4 +5,6 @@ This system will start building from the network layer.
 # Properties
 1. Based on libev;
 2. Thin architecture, not like thrift;
-3.  
+3. Coroutine thread pool;
+4. Built-in Performance profiling tool;
+5. Dynamic configuration;
