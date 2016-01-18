@@ -65,3 +65,4 @@ File super-meta data(meta location info) management service.
 5. CGroup;
 6. Docker; 
 7. Tcmalloc for memory;
+8. Dynamic configuration;
