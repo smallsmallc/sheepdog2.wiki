@@ -10,5 +10,5 @@ This system will start building from the thread pool model and network layer.
 5. Dynamic configuration;
 
 # Solutions
-1. Remove redundant codes from libev, fully focus on epoll mechanism.
+1. Remove redundant codes from libev, fully focus on epoll mechanism and socket IO.
 2. Integrate libev with coroutine thread pool.
